@@ -1,16 +1,14 @@
-// hello: no greeting from this appliance, just a burnt confession.
-import { mkdir, writeFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
-import { resolve } from "node:path";
+// Unplugged: A Smart Toaster's Breakup Line.
+// thinking_revised: hello, batch of orders; this slot now wants a warmer breakfast.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
-// batch: one deterministic run, one file, nothing else created.
-const ownDir = fileURLToPath(new URL(".", import.meta.url));
-const outputDir = resolve(ownDir, process.env.MAKEFUN_OUTPUT_DIR ?? "/output");
+const here = fileURLToPath(new URL('.', import.meta.url));
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const line = "It's not you, it's my settings. I'm leaving for a toaster who appreciates a medium brown.";
 
-// orders: one line was requested, and one line is what it will be.
-const message = "I have burned your breakfast. It is fine. I never wanted to be a toaster.";
-
-// slot: the byte count is reported once and stdout stays otherwise silent.
-await mkdir(outputDir, { recursive: true });
-await writeFile(resolve(outputDir, "entry.txt"), message, "utf8");
-console.log(`entry.txt: ${Buffer.byteLength(message, "utf8")} bytes`);
+mkdirSync(outDir, { recursive: true });
+const target = join(outDir, 'entry.txt');
+writeFileSync(target, line, 'utf8');
+console.log(`entry.txt: ${Buffer.byteLength(line, 'utf8')} bytes (from ${here})`);
